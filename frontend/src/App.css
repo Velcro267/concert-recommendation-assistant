@@ -1,0 +1,130 @@
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.app-header {
+  margin-bottom: 28px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.app-header p {
+  color: #6b7280;
+}
+
+/* Profile sidebar and larger conversation area. */
+.app-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.panel h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.profile-panel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.profile-panel label {
+  display: block;
+  font-weight: 600;
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+.profile-panel input,
+.profile-panel textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  background: white;
+  color: #1f2937;
+}
+
+.profile-panel textarea {
+  resize: vertical;
+}
+
+.profile-panel small {
+  display: block;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.primary-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 11px 16px;
+  font-weight: 600;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.profile-panel .primary-button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.conversation-panel {
+  min-height: 500px;
+  overflow-wrap: anywhere;
+}
+
+.success-message {
+  color: #166534;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.error-message {
+  color: #b91c1c;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+/* Stack the panels on smaller screens. */
+@media (max-width: 800px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .app {
+    padding: 20px 16px;
+  }
+}
