@@ -97,10 +97,16 @@ def build_system_prompt(profile: dict) -> str:
     )
 
 
-def build_user_prompt(request: str) -> str:
-    """Construct a user prompt with the current date."""
+def build_user_prompt(
+    request: str, profile: dict | None = None) -> str:
+    """Construct a dated user prompt with optional profile context."""
 
-    return (
-        f"Current date: {date.today().isoformat()}\n"
-        f"User request: {request}"
-    )
+    prompt = f"Current date: {date.today().isoformat()}\n"
+
+    if profile is not None:
+        profile_text = json.dumps(profile, indent=4)
+        prompt += f"Saved user profile:\n{profile_text}\n\n"
+
+    prompt += f"User request: {request}"
+
+    return prompt

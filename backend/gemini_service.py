@@ -25,6 +25,7 @@ class ConcertAssistant:
             raise ValueError("Gemini API key is missing.")
 
         self.profile = profile
+        self.is_first_turn = True
         self.client = genai.Client(api_key=API_KEY)
 
         self.search_calls = 0
@@ -180,22 +181,28 @@ class ConcertAssistant:
 
 
 
-    def recommend(self, request: str) -> str:
+       def recommend(self, request: str) -> str:
         """Generate recommendations or refine previous results."""
 
         # Reset API call limits for each user turn.
         self.search_calls = 0
         self.detail_calls = 0
 
-        prompt = build_user_prompt(request)
+        # Include the saved profile in the initial user prompt.
+        # Follow-ups rely on the existing conversation context.
+        prompt = build_user_prompt(
+            request,
+            self.profile if self.is_first_turn else None
+        )
 
         try:
             response = self.chat.send_message(prompt)
 
-            return (
-                response.text
-                or "Unable to generate a recommendation."
-            )
+            if response.text:
+                self.is_first_turn = False
+                return response.text
+
+            return "Unable to generate a recommendation."
 
         except errors.APIError as error:
             # Handle API failures without crashing the application.
@@ -214,4 +221,3 @@ class ConcertAssistant:
             print(f"Gemini API error: {error.code}")
 
             return "An error occurred while generating recommendations."
-
