@@ -22,12 +22,12 @@ export default function ProfileForm({
     setError('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     try {
       const profile = buildProfile(draft)
-      onSave(profile)
+      await onSave(profile)
       setDraft(profileToDraft(profile))
       setError('')
     } catch (err) {

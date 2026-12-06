@@ -15,10 +15,10 @@
 }
 
 .app-header p {
-  color: #6b7280;
+  color: var(--muted);
 }
 
-/* Profile sidebar and larger conversation area. */
+/* Profile sidebar and conversation area */
 .app-layout {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
@@ -27,9 +27,9 @@
 }
 
 .panel {
-  background: white;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   padding: 24px;
 }
 
@@ -39,9 +39,10 @@
 }
 
 .muted {
-  color: #6b7280;
+  color: var(--muted);
 }
 
+/* Profile form */
 .profile-panel fieldset {
   border: 0;
   padding: 0;
@@ -57,43 +58,52 @@
 }
 
 .profile-panel input,
-.profile-panel textarea {
+.profile-panel textarea,
+.request-form textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #9ca3af;
-  border-radius: 5px;
-  background: white;
-  color: #1f2937;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--input-background);
+  color: var(--text);
 }
 
-.profile-panel textarea {
+.profile-panel textarea,
+.request-form textarea {
   resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
 }
 
 .profile-panel small {
   display: block;
-  color: #6b7280;
+  color: var(--muted);
   margin-top: 4px;
 }
 
 input:focus,
 textarea:focus,
 button:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--link);
   outline-offset: 2px;
 }
 
+/* Buttons */
 .primary-button {
-  background: #2563eb;
+  background: var(--accent);
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 11px 16px;
   font-weight: 600;
 }
 
 .primary-button:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: var(--accent-hover);
 }
 
 .profile-panel .primary-button {
@@ -101,24 +111,255 @@ button:focus-visible {
   margin-top: 20px;
 }
 
-.conversation-panel {
-  min-height: 500px;
-  overflow-wrap: anywhere;
+.secondary-button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
 }
 
+.secondary-button:hover:not(:disabled) {
+  background: var(--assistant-message);
+}
+
+/* Feedback messages */
 .success-message {
-  color: #166534;
+  color: var(--success);
   font-size: 14px;
   margin: 12px 0;
 }
 
 .error-message {
-  color: #b91c1c;
+  color: var(--error);
   font-size: 14px;
   margin: 12px 0;
 }
 
-/* Stack the panels on smaller screens. */
+/* Conversation controls */
+.conversation-panel {
+  min-height: 500px;
+  overflow-wrap: anywhere;
+}
+
+.conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.conversation-header h2 {
+  margin: 0;
+}
+
+.backend-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.backend-status {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.backend-status.online {
+  color: var(--success);
+}
+
+.backend-status.offline {
+  color: var(--error);
+}
+
+.backend-status.checking {
+  color: var(--muted);
+}
+
+/* Scrollable conversation history */
+.message-list {
+  min-height: 300px;
+  max-height: 600px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px 4px;
+  margin-bottom: 20px;
+}
+
+.empty-conversation {
+  padding: 36px 16px;
+  text-align: center;
+}
+
+.empty-conversation h3 {
+  margin-bottom: 12px;
+}
+
+.message {
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.message.user {
+  align-self: flex-end;
+  background: var(--user-message);
+  max-width: 85%;
+}
+
+.message.assistant {
+  align-self: stretch;
+  background: var(--assistant-message);
+  border: 1px solid var(--border);
+}
+
+.message-label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.message-content {
+  overflow-wrap: anywhere;
+}
+
+.message.user .message-content {
+  white-space: pre-wrap;
+}
+
+/* Rendered assistant Markdown */
+.message-content h1,
+.message-content h2,
+.message-content h3,
+.message-content h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.message-content h1 {
+  font-size: 22px;
+}
+
+.message-content h2 {
+  font-size: 20px;
+}
+
+.message-content h3 {
+  font-size: 18px;
+}
+
+.message-content h4 {
+  font-size: 16px;
+}
+
+.message-content p {
+  margin: 0 0 12px;
+}
+
+.message-content ul,
+.message-content ol {
+  padding-left: 24px;
+  margin: 10px 0;
+}
+
+.message-content li {
+  margin-bottom: 6px;
+}
+
+.message-content hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+.message-content a {
+  color: var(--link);
+  overflow-wrap: anywhere;
+}
+
+.message-content pre {
+  overflow-x: auto;
+  padding: 12px;
+  background: var(--input-background);
+  border-radius: 6px;
+}
+
+.message-content blockquote {
+  border-left: 3px solid var(--border);
+  margin-left: 0;
+  padding-left: 12px;
+  color: var(--muted);
+}
+
+.message-content > :first-child {
+  margin-top: 0;
+}
+
+.message-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* API usage information */
+.message-metadata {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.loading-message {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  padding: 12px;
+}
+
+/* Request form and live counts */
+.request-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.request-form textarea {
+  display: block;
+  padding: 12px;
+}
+
+.request-counts {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 16px;
+}
+
+.request-form .primary-button {
+  width: 100%;
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+/* Stack the panels on smaller screens */
 @media (max-width: 800px) {
   .app-layout {
     grid-template-columns: 1fr;
