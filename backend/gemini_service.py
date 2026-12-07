@@ -181,7 +181,7 @@ class ConcertAssistant:
 
 
 
-       def recommend(self, request: str) -> str:
+    def recommend(self, request: str) -> str:
         """Generate recommendations or refine previous results."""
 
         # Reset API call limits for each user turn.
